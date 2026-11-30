@@ -29,7 +29,7 @@ A timed tap game. Ghosts drift across the void: tap the good ones to shield them
 | 350–599 | Ghostlisted |
 | 600 and more | Fully Shielded |
 
-Press **Go again** to play another round.
+The game also shows your best score on this device, kept in your browser only. Press **Go again** to play another round.
 
 ## Run it locally
 

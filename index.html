@@ -128,6 +128,7 @@
       <p class="rank" id="rankOut">--</p>
       <p class="score" id="scoreOut">0</p>
       <p>final score</p>
+      <p id="bestOut"></p>
       <button id="againBtn">Go again</button>
     </div>
   </div>
@@ -180,7 +181,7 @@ var TYPES = {
 };
 
 var ghosts = [];
-var score = 0, combo = 1, timeLeft = 45, running = false;
+var score = 0, combo = 1, timeLeft = 25, running = false;
 var lastSpawn = 0, elapsedMs = 0, rafId;
 
 function pickType() {
@@ -370,6 +371,12 @@ function endGame() {
   else if (score < 600) rank = 'Ghostlisted';
   else rank = 'Fully Shielded';
   document.getElementById('rankOut').textContent = rank;
+  var best = score;
+  try {
+    best = Math.max(score, Number(localStorage.getItem('zkghosts_best')) || 0);
+    localStorage.setItem('zkghosts_best', String(best));
+  } catch (e) {}
+  document.getElementById('bestOut').textContent = score > 0 && score === best ? 'New best on this device' : 'Best on this device: ' + best;
 }
 
 document.getElementById('startBtn').addEventListener('click', function(){
