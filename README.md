@@ -2,7 +2,7 @@
 
 A timed tap game. Ghosts drift across the void: tap the good ones to shield them, and leave the corrupted red ones alone.
 
-**Play it live:** https://blackcapeth.github.io/zkghosts/
+**Play it live:** https://blackcapweb.github.io/zkghosts/
 
 ## How to play
 
