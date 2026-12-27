@@ -306,7 +306,8 @@ function updateHud() {
 
 function loop(t) {
   if (!running) return;
-  var dt = t - (loop.last || t);
+  // a hidden tab gets no frames: cap the step so the round pauses instead of ending when you come back
+  var dt = Math.min(100, t - (loop.last || t));
   loop.last = t;
   elapsedMs += dt;
   timeLeft -= dt / 1000;
@@ -378,12 +379,13 @@ function endGame() {
   else if (score < 600) rank = 'Ghostlisted';
   else rank = 'Fully Shielded';
   document.getElementById('rankOut').textContent = rank;
-  var best = score;
+  var best = score, before = 0;
   try {
-    best = Math.max(score, Number(localStorage.getItem('zkghosts_best')) || 0);
+    before = Number(localStorage.getItem('zkghosts_best')) || 0;
+    best = Math.max(score, before);
     localStorage.setItem('zkghosts_best', String(best));
   } catch (e) {}
-  document.getElementById('bestOut').textContent = score > 0 && score === best ? 'New best on this device' : 'Best on this device: ' + best;
+  document.getElementById('bestOut').textContent = score > before ? 'New best on this device' : 'Best on this device: ' + best;
 }
 
 document.getElementById('startBtn').addEventListener('click', function(){
